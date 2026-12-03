@@ -110,10 +110,10 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     </div>
   </div>
 
-  <form class="card" id="intake" name="intake" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden novalidate>
-    <input type="hidden" name="form-name" value="intake">
+  <form class="card" id="intake" name="intake" method="POST" action="https://formspree.io/f/xgavyrrw" hidden novalidate>
+    <input type="hidden" name="_subject" id="fSubject" value="New reading intake">
     <input type="hidden" name="reading" id="fReading">
-    <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+    <p hidden><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
     <h2>Your details</h2>
     <p class="note">Everything here is used only to prepare your reading. It's never shared.</p>
 
@@ -270,6 +270,8 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
 <script>
 (function () {
   /* ===== SETTINGS: edit these ===== */
+  // Formspree: create a form at formspree.io, then paste its endpoint here (looks like https://formspree.io/f/abcdwxyz)
+  var FORMSPREE = 'https://formspree.io/f/xgavyrrw';
   // Booking links per consultation. Leave '' if there isn't one yet: the page then says you'll arrange a time on WhatsApp.
   var BOOKING = {
     career:    '',  // e.g. https://calendly.com/rafy-/career-roadmap  (60 min)
@@ -316,6 +318,7 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     r = key; var x = R[r];
     $('picker').hidden = true; form.hidden = false;
     $('fReading').value = x.name;
+    $('fSubject').value = 'New intake: ' + x.name;
     document.querySelectorAll('fieldset[data-for]').forEach(function (f) { f.hidden = f.dataset.for.split(' ').indexOf(r) < 0; });
     if (x.annual) {
       $('title').textContent = 'Your 2027 Reading is Booked';
@@ -342,14 +345,15 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())) { err.textContent = 'Please check your email address.'; err.hidden = false; $('email').focus(); return; }
     if (!$('consent').checked) { err.textContent = 'Please tick the box so I can use your details for your reading.'; err.hidden = false; return; }
     // only send the reading's own fields
-    var data = new URLSearchParams();
+    var data = new FormData();
     new FormData(form).forEach(function (v, k) {
       var el = form.elements[k]; if (el && el.length && !el.tagName) el = el[0];  // radio groups
       var fs = el && el.closest ? el.closest('fieldset') : null;
       if (!fs || !fs.hidden) data.append(k, v);
     });
     var btn = $('send'); btn.disabled = true; btn.textContent = 'Sending...';
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() })
+    if (form.elements['_gotcha'].value) return;  // spam bot filled the hidden field
+    fetch(FORMSPREE, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
       .then(function (res) { if (!res.ok) throw new Error(res.status); done(); })
       .catch(function () { btn.disabled = false; btn.textContent = 'Send My Details'; err.textContent = 'Something went wrong. Please try again, or send your details to me on WhatsApp.'; err.hidden = false; });
   });

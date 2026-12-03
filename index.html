@@ -8,9 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&display=swap" rel="stylesheet">
-<script src="https://fast.wistia.com/player.js" async></script>
-<script src="https://fast.wistia.com/embed/uzf9p7lkq8.js" async type="module"></script>
-<style>wistia-player[media-id='uzf9p7lkq8']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/uzf9p7lkq8/swatch'); display: block; filter: blur(5px); padding-top: 56.25%; }</style>
 <style>
 /* Same design as the Rafi's World landing page (Rafi brand: cream, navy, gold, red buttons).
    To match the R Two style version instead, change <body> to <body class="rtwo">. */
@@ -37,8 +34,6 @@ h1 { font-size: clamp(34px, 5vw, 50px); margin-bottom: 14px; }
 .note { font-size: 14px; color: var(--slate); }
 .card { background: var(--white); border: 1px solid var(--sand); border-radius: 14px; padding: 28px; margin-top: 28px; }
 body.rtwo .card { border-radius: 16px; box-shadow: 0 40px 80px -40px rgba(10,31,68,0.35); }
-.video { border-radius: 14px; overflow: hidden; background: var(--ink); margin-top: 32px; }
-.video-cap { font-size: 14px; color: var(--slate); text-align: center; margin-top: 8px; }
 
 /* steps */
 .steps { list-style: none; counter-reset: s; margin-top: 8px; }
@@ -71,6 +66,13 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outl
 body.rtwo .btn { border-radius: 5px; font-weight: 700; box-shadow: 0 8px 24px rgba(214,40,57,0.28); }
 .btn:hover { background: var(--cta-hover); }
 .btn-block { display: flex; width: 100%; margin-top: 22px; }
+.callout { background: var(--gold-soft, #F3E7CC); border-left: 3px solid var(--gold, #B08028); border-radius: 8px; padding: 12px 14px; font-size: 15px; margin: 6px 0 12px; }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.choice label { display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0; padding: 10px 14px; border: 1px solid var(--sand); border-radius: 10px; background: var(--panel); font-weight: 500; cursor: pointer; }
+.choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+@media (max-width: 480px) { .choice { grid-template-columns: 1fr; } }
+.next-title { font-size: 34px; color: #228B22; }
+@media (max-width: 480px) { .next-title { font-size: 30px; } }
 .err { color: var(--err); font-size: 15px; margin-top: 12px; }
 .guarantee { font-size: 14px; color: var(--slate); text-align: center; margin-top: 28px; }
 footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px 20px; border-top: 1px solid var(--sand); }
@@ -88,13 +90,9 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     <p class="note" style="margin-top:12px">Your receipt is on its way to your email.</p>
   </div>
 
-  <div class="video">
-    <wistia-player media-id="uzf9p7lkq8" aspect="1.7777777777777777"></wistia-player>
-  </div>
-  <p class="video-cap">Watch this first: what happens between now and your reading.</p>
 
   <div class="card">
-    <h2>Your next steps</h2>
+    <h2 class="next-title">Your next steps</h2>
     <ol class="steps" id="steps"></ol>
   </div>
 
@@ -107,6 +105,8 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
       <button type="button" data-r="blueprint">Complete Blueprint</button>
       <button type="button" data-r="numcall">Numerology Call</button>
       <button type="button" data-r="written">Written Reading</button>
+      <button type="button" data-r="annual">2027 Annual Reading (PDF)</button>
+      <button type="button" data-r="annualcall">2027 Annual Reading on a call</button>
     </div>
   </div>
 
@@ -195,6 +195,35 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
       <label for="n_q">What would you most like to know?</label><textarea id="n_q" name="numerology_question"></textarea>
     </fieldset>
 
+    <!-- 2027 ANNUAL READING (PDF or on a call) -->
+    <fieldset data-for="annual annualcall" hidden>
+      <legend>Your 2027</legend>
+      <label for="a_focus">Is there one area of life you want me to look at most for 2027?</label>
+      <select id="a_focus" name="focus_2027">
+        <option value="">Choose one</option>
+        <option>Career and money</option>
+        <option>Relationships</option>
+        <option>Health and energy</option>
+        <option>Family and home</option>
+        <option>No, the whole year equally</option>
+      </select>
+      <label for="a_q">Anything coming up in 2027 you want me to check? <small>(optional)</small></label>
+      <textarea id="a_q" name="annual_questions" placeholder="e.g. launching a business in spring, a possible move, a wedding in the summer"></textarea>
+      <label class="tick" style="margin-top:16px"><input type="checkbox" id="calTick" name="calendar_added" value="yes"> I also added the 2027 Performance Calendar</label>
+    </fieldset>
+
+    <!-- PERFORMANCE CALENDAR DELIVERY (shown when the calendar was bought) -->
+    <fieldset id="calSet" hidden>
+      <legend>Your Performance Calendar</legend>
+      <p class="callout">I check every calendar order in Stripe before sending the link. If you choose email, it goes to the email address you paid with at checkout. Please use the same name as the card you paid with, so I can match your order.</p>
+      <p class="hint">How would you like me to send your calendar link?</p>
+      <div class="choice">
+        <label><input type="radio" name="calendar_send_by" value="Email"> Email</label>
+        <label><input type="radio" name="calendar_send_by" value="Text (WhatsApp)"> Text (WhatsApp)</label>
+      </div>
+      <p class="hint">It's one link: tap it and all of 2027 drops into your phone's calendar, with a note every morning.</p>
+    </fieldset>
+
     <!-- WRITTEN -->
     <fieldset data-for="written" hidden>
       <legend>Your 5 questions</legend>
@@ -218,11 +247,19 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     <p class="note" style="font-size:16px">Choose a slot at least <b id="prepDays">5 days</b> from today, so I have time to prepare your chart properly.</p>
     <a class="btn btn-block" id="bookBtn" href="#" target="_blank" rel="noopener">Book My Time</a>
     <p class="note" id="noCal" hidden style="margin-top:14px;font-size:16px">I'll message you on WhatsApp within 24 hours to arrange a time that suits you.</p>
+    <p class="note" id="calNoteCall" hidden style="margin-top:14px;font-size:16px">Your Performance Calendar link is coming by <b id="calByCall">email</b> within 24 hours.<span class="callout" style="display:block;margin-top:10px">I check every calendar order in Stripe before sending the link. If you choose email, it goes to the email address you paid with at checkout. Please use the same name as the card you paid with, so I can match your order.</span></p>
   </div>
   <div class="card" id="afterWritten" hidden>
     <h2>Got it. Your reading is under way.</h2>
     <p style="font-size:16px">Your PDF will be with you within <b>48 hours</b>, by email and WhatsApp. When you've read it, send me your 2 follow-up questions.</p>
     <p class="note" style="margin-top:12px">Want the conversation too? Your $98 comes off a Career, Compatibility or Blueprint reading booked within 14 days.</p>
+  </div>
+
+  <div class="card" id="afterAnnual" hidden>
+    <h2>Got it. Your 2027 is under way.</h2>
+    <p style="font-size:16px">I'll calculate your year, go through your chart and add my notes. Your PDF will be with you within <b id="annualDays">3 days</b>, by email and WhatsApp.</p>
+    <p style="font-size:16px;margin-top:12px" id="calNote" hidden>Your Performance Calendar link is coming by <b id="calBy">email</b> within 24 hours.<span class="callout" style="display:block;margin-top:10px">I check every calendar order in Stripe before sending the link. If you choose email, it goes to the email address you paid with at checkout. Please use the same name as the card you paid with, so I can match your order.</span></p>
+    <p class="note" style="margin-top:12px">Want to talk your year through? Reply to my message and I'll upgrade you to the 1 hour call for the difference.</p>
   </div>
 
   <p class="guarantee">Trained in Vedic astrology through Magha Vedic Astrology Academy. If your reading doesn't give you clear direction, I'll refund you in full.</p>
@@ -238,16 +275,23 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     career:    '',  // e.g. https://calendly.com/rafy-/career-roadmap  (60 min)
     compat:    '',  // e.g. https://calendly.com/rafy-/compatibility    (60 min)
     blueprint: 'https://calendly.com/rafy-/blueprint-analysis',        // 90 min
-    numcall:   ''   // e.g. https://calendly.com/rafy-/numerology-call  (30 min)
+    numcall:   '',  // e.g. https://calendly.com/rafy-/numerology-call  (30 min)
+    annualcall: ''  // e.g. https://calendly.com/rafy-/2027-reading  (60 min)
   };
+  var ANNUAL_DELIVERY = '3 days';   // how long the 2027 PDF takes. Keep it the same as the landing page.
   /* ================================= */
   var R = {
     career:    { name: 'Trinity Career Roadmap', prep: '5 days',  call: true },
     compat:    { name: 'Trinity Compatibility',  prep: '5 days',  call: true },
     blueprint: { name: 'Complete Blueprint',     prep: '14 days', call: true },
     numcall:   { name: 'Numerology Call',        prep: '5 days',  call: true },
-    written:   { name: 'Written Reading',        prep: '48 hours', call: false }
+    written:   { name: 'Written Reading',        prep: '48 hours', call: false },
+    annual:    { name: '2027 Annual Reading (PDF)',     prep: '3 days', call: false, annual: true },
+    annualcall:{ name: '2027 Annual Reading on a call', prep: '5 days', call: true,  annual: true }
   };
+  R.annual.prep = ANNUAL_DELIVERY;
+  // ?r=annual&cal=1 (or ticking the box) means they also bought the Performance Calendar
+  var cal = new URLSearchParams(location.search).get('cal') === '1';
   var $ = function (id) { return document.getElementById(id); };
   var form = $('intake'), r = (new URLSearchParams(location.search).get('r') || '').toLowerCase();
 
@@ -258,19 +302,28 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
       list.push(['Pick your time', 'Straight after the form. Choose a slot at least ' + x.prep + ' away.']);
       list.push(['I prepare your chart', 'I study your chart personally for ' + x.prep + ' before we speak.']);
       list.push(['Your call', 'Have your questions ready. You can ask anything.']);
+    } else if (x.annual) {
+      list.push(['I prepare your year', 'Your Personal Year, your 12 months and your transits, with my notes on your chart.']);
+      list.push(['Your PDF arrives', 'Within ' + x.prep + ', by email and WhatsApp.']);
     } else {
       list.push(['I prepare your answers', 'Each of your 5 questions answered from your chart.']);
       list.push(['Your PDF arrives', 'Within 48 hours, then you send me 2 follow-up questions.']);
     }
+    if (x.annual && cal) list.splice(1, 0, ['Your calendar link', 'Sent within 24 hours, by email or text, whichever you choose below. I check every calendar order in Stripe before sending the link. If you choose email, it goes to the email address you paid with at checkout. Please use the same name as the card you paid with, so I can match your order.']);
     $('steps').innerHTML = list.map(function (s, i) { return '<li' + (i < stage ? ' class="done"' : '') + '><div><b>' + s[0] + '</b><span>' + s[1] + '</span></div></li>'; }).join('');
   }
   function setReading(key) {
     r = key; var x = R[r];
     $('picker').hidden = true; form.hidden = false;
     $('fReading').value = x.name;
-    document.querySelectorAll('fieldset[data-for]').forEach(function (f) { f.hidden = f.dataset.for !== r; });
+    document.querySelectorAll('fieldset[data-for]').forEach(function (f) { f.hidden = f.dataset.for.split(' ').indexOf(r) < 0; });
+    if (x.annual) {
+      $('title').textContent = 'Your 2027 Reading is Booked';
+      $('calTick').checked = cal; $('calSet').hidden = !cal;
+    } else { $('calSet').hidden = true; }
     steps(0);
   }
+  $('calTick').addEventListener('change', function () { cal = this.checked; $('calSet').hidden = !cal; steps(0); });
   if (R[r]) setReading(r); else { $('picker').hidden = false; steps(0); }
   document.querySelectorAll('#picker button').forEach(function (b) { b.onclick = function () { setReading(b.dataset.r); form.scrollIntoView({ behavior: 'smooth' }); }; });
 
@@ -284,13 +337,15 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     if (r === 'compat' && !$('p_dob').value) missing.push($('p_dob'));
     if (r === 'written' && !$('w1').value.trim()) missing.push($('w1'));
     if (r === 'numcall' && !$('n_birth').value.trim()) missing.push($('n_birth'));
+    if (R[r] && R[r].annual && cal && !form.querySelector('input[name="calendar_send_by"]:checked')) { err.textContent = 'Please choose how you want your calendar link: email or text.'; err.hidden = false; $('calSet').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (missing.length) { err.textContent = 'Please fill in the highlighted details.'; err.hidden = false; missing.forEach(function (el) { el.style.borderColor = 'var(--err)'; }); missing[0].focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())) { err.textContent = 'Please check your email address.'; err.hidden = false; $('email').focus(); return; }
     if (!$('consent').checked) { err.textContent = 'Please tick the box so I can use your details for your reading.'; err.hidden = false; return; }
     // only send the reading's own fields
     var data = new URLSearchParams();
     new FormData(form).forEach(function (v, k) {
-      var el = form.elements[k], fs = el && (el.closest ? el.closest('fieldset[data-for]') : null);
+      var el = form.elements[k]; if (el && el.length && !el.tagName) el = el[0];  // radio groups
+      var fs = el && el.closest ? el.closest('fieldset') : null;
       if (!fs || !fs.hidden) data.append(k, v);
     });
     var btn = $('send'); btn.disabled = true; btn.textContent = 'Sending...';
@@ -302,6 +357,8 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     form.hidden = true; var x = R[r];
     if (x.call) {
       $('afterCall').hidden = false; $('prepDays').textContent = x.prep;
+      var byc = form.querySelector('input[name="calendar_send_by"]:checked');
+      if (x.annual && cal && byc) { $('calNoteCall').hidden = false; $('calByCall').textContent = byc.value === 'Email' ? 'email' : 'text on WhatsApp'; }
       var link = BOOKING[r];
       if (link) {
         var p = new URLSearchParams({ name: $('name').value.trim(), email: $('email').value.trim() });  // Calendly fills these in
@@ -309,6 +366,12 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
       } else { $('bookBtn').hidden = true; $('noCal').hidden = false; }
       steps(1);
       $('afterCall').scrollIntoView({ behavior: 'smooth' });
+    } else if (x.annual) {
+      $('afterAnnual').hidden = false; $('annualDays').textContent = x.prep;
+      var by = form.querySelector('input[name="calendar_send_by"]:checked');
+      if (cal && by) { $('calNote').hidden = false; $('calBy').textContent = by.value === 'Email' ? 'email' : 'text on WhatsApp'; }
+      steps(1);
+      $('afterAnnual').scrollIntoView({ behavior: 'smooth' });
     } else {
       $('afterWritten').hidden = false; steps(1);
       $('afterWritten').scrollIntoView({ behavior: 'smooth' });

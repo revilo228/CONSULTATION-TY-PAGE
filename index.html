@@ -76,6 +76,11 @@ body.rtwo .btn { border-radius: 5px; font-weight: 700; box-shadow: 0 8px 24px rg
 .err { color: var(--err); font-size: 15px; margin-top: 12px; }
 .guarantee { font-size: 14px; color: var(--slate); text-align: center; margin-top: 28px; }
 footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px 20px; border-top: 1px solid var(--sand); }
+.upsell { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 14px; padding: 22px; margin-top: 22px; }
+.upsell h3 { font-size: 24px; margin-bottom: 6px; }
+.upsell p { font-size: 15px; color: var(--slate); }
+.upsell .btn { margin-top: 14px; background: transparent; color: var(--ink); border: 2px solid var(--ink); box-shadow: none; }
+.upsell .btn:hover { background: var(--ink); color: #fff; }
 [hidden] { display: none !important; }
 @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } .card { padding: 22px 18px; } h1 { font-size: 32px; } }
 </style>
@@ -257,16 +262,31 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     <a class="btn btn-block" id="bookBtn" href="#" target="_blank" rel="noopener">Book My Time</a>
     <p class="note" id="noCal" hidden style="margin-top:14px;font-size:16px">I'll message you on WhatsApp within 24 hours to arrange a time that suits you.</p>
     <p class="note" id="calNoteCall" hidden style="margin-top:14px;font-size:16px">Your Performance Calendar link is coming by <b id="calByCall">email</b> within 24 hours.<span class="callout" style="display:block;margin-top:10px">I check every calendar order in Stripe before sending the link. If you choose email, it goes to the email address you paid with at checkout. Please use the same name as the card you paid with, so I can match your order.</span></p>
+    <div class="upsell js-cal-upsell">
+      <h3>One more thing for 2027</h3>
+      <p>Your reading gives you the big picture. The Performance Calendar puts every day of 2027 in your phone: your money days, your start days and the days to hold back. Launch prices from $28 until 31 December.</p>
+      <a class="btn" href="https://rafiastrology.com/?utm_source=ty_reading#buy" target="_blank" rel="noopener">Get the 2027 Calendar</a>
+    </div>
   </div>
   <div class="card" id="afterWritten" hidden>
     <h2>Got it. Your reading is under way.</h2>
     <p style="font-size:16px">Your PDF will be with you within <b>48 hours</b>, by email and WhatsApp. When you've read it, send me your 2 follow-up questions.</p>
     <p class="note" style="margin-top:12px">Want the conversation too? Your $98 comes off a Career, Compatibility or Blueprint reading booked within 14 days.</p>
+    <div class="upsell js-cal-upsell">
+      <h3>One more thing for 2027</h3>
+      <p>Your reading gives you the big picture. The Performance Calendar puts every day of 2027 in your phone: your money days, your start days and the days to hold back. Launch prices from $28 until 31 December.</p>
+      <a class="btn" href="https://rafiastrology.com/?utm_source=ty_reading#buy" target="_blank" rel="noopener">Get the 2027 Calendar</a>
+    </div>
   </div>
 
   <div class="card" id="afterQuestion" hidden>
     <h2>Got it. Your answer is under way.</h2>
     <p style="font-size:16px">Your PDF will be with you within <b>48 hours</b>, by email and WhatsApp.</p>
+    <div class="upsell js-cal-upsell">
+      <h3>One more thing for 2027</h3>
+      <p>Your reading gives you the big picture. The Performance Calendar puts every day of 2027 in your phone: your money days, your start days and the days to hold back. Launch prices from $28 until 31 December.</p>
+      <a class="btn" href="https://rafiastrology.com/?utm_source=ty_reading#buy" target="_blank" rel="noopener">Get the 2027 Calendar</a>
+    </div>
   </div>
 
   <div class="card" id="afterAnnual" hidden>
@@ -274,6 +294,11 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     <p style="font-size:16px">I'll calculate your year, go through your chart and add my notes. Your PDF will be with you within <b id="annualDays">3 days</b>, by email and WhatsApp.</p>
     <p style="font-size:16px;margin-top:12px" id="calNote" hidden>Your Performance Calendar link is coming by <b id="calBy">email</b> within 24 hours.<span class="callout" style="display:block;margin-top:10px">I check every calendar order in Stripe before sending the link. If you choose email, it goes to the email address you paid with at checkout. Please use the same name as the card you paid with, so I can match your order.</span></p>
     <p class="note" style="margin-top:12px">Want to talk your year through? Reply to my message and I'll upgrade you to the 1 hour call for the difference.</p>
+    <div class="upsell js-cal-upsell">
+      <h3>One more thing for 2027</h3>
+      <p>Your reading gives you the big picture. The Performance Calendar puts every day of 2027 in your phone: your money days, your start days and the days to hold back. Launch prices from $28 until 31 December.</p>
+      <a class="btn" href="https://rafiastrology.com/?utm_source=ty_reading#buy" target="_blank" rel="noopener">Get the 2027 Calendar</a>
+    </div>
   </div>
 
   <p class="guarantee">Trained in Vedic astrology through Magha Vedic Astrology Academy. If your reading doesn't give you clear direction, I'll refund you in full.</p>
@@ -384,6 +409,7 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     form.hidden = true; var x = R[r];
     if (x.call) {
       $('afterCall').hidden = false; $('prepDays').textContent = x.prep;
+      if (x.annual && cal) $('afterCall').querySelector('.js-cal-upsell').hidden = true;
       var byc = form.querySelector('input[name="calendar_send_by"]:checked');
       if (x.annual && cal && byc) { $('calNoteCall').hidden = false; $('calByCall').textContent = byc.value === 'Email' ? 'email' : 'text on WhatsApp'; }
       var link = BOOKING[r];
@@ -394,7 +420,8 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
       steps(1);
       $('afterCall').scrollIntoView({ behavior: 'smooth' });
     } else if (x.annual) {
-      $('afterAnnual').hidden = false; $('annualDays').textContent = x.prep;
+      $('afterAnnual').hidden = false;
+      if (cal) $('afterAnnual').querySelector('.js-cal-upsell').hidden = true; $('annualDays').textContent = x.prep;
       var by = form.querySelector('input[name="calendar_send_by"]:checked');
       if (cal && by) { $('calNote').hidden = false; $('calBy').textContent = by.value === 'Email' ? 'email' : 'text on WhatsApp'; }
       steps(1);

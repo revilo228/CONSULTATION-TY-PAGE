@@ -105,6 +105,7 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
       <button type="button" data-r="blueprint">Complete Blueprint</button>
       <button type="button" data-r="numcall">Numerology Call</button>
       <button type="button" data-r="written">Written Reading</button>
+      <button type="button" data-r="question">One Question Reading</button>
       <button type="button" data-r="annual">2027 Annual Reading (PDF)</button>
       <button type="button" data-r="annualcall">2027 Annual Reading on a call</button>
     </div>
@@ -224,6 +225,14 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
       <p class="hint">It's one link: tap it and all of 2027 drops into your phone's calendar, with a note every morning.</p>
     </fieldset>
 
+    <!-- ONE QUESTION -->
+    <fieldset data-for="question" hidden>
+      <legend>Your question</legend>
+      <p class="hint">Be specific: "should I take the job offer in March?" gets a sharper answer than "what about my career?"</p>
+      <label for="q_main">Your one question</label><textarea id="q_main" name="question" style="min-height:70px"></textarea>
+      <label for="q_ctx">Any background I should know? <small>(optional)</small></label><textarea id="q_ctx" name="question_background" style="min-height:60px"></textarea>
+    </fieldset>
+
     <!-- WRITTEN -->
     <fieldset data-for="written" hidden>
       <legend>Your 5 questions</legend>
@@ -253,6 +262,11 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     <h2>Got it. Your reading is under way.</h2>
     <p style="font-size:16px">Your PDF will be with you within <b>48 hours</b>, by email and WhatsApp. When you've read it, send me your 2 follow-up questions.</p>
     <p class="note" style="margin-top:12px">Want the conversation too? Your $98 comes off a Career, Compatibility or Blueprint reading booked within 14 days.</p>
+  </div>
+
+  <div class="card" id="afterQuestion" hidden>
+    <h2>Got it. Your answer is under way.</h2>
+    <p style="font-size:16px">Your PDF will be with you within <b>48 hours</b>, by email and WhatsApp.</p>
   </div>
 
   <div class="card" id="afterAnnual" hidden>
@@ -288,6 +302,7 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     blueprint: { name: 'Complete Blueprint',     prep: '14 days', call: true },
     numcall:   { name: 'Numerology Call',        prep: '5 days',  call: true },
     written:   { name: 'Written Reading',        prep: '48 hours', call: false },
+    question:  { name: 'One Question Reading',   prep: '48 hours', call: false, single: true },
     annual:    { name: '2027 Annual Reading (PDF)',     prep: '3 days', call: false, annual: true },
     annualcall:{ name: '2027 Annual Reading on a call', prep: '5 days', call: true,  annual: true }
   };
@@ -307,6 +322,9 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     } else if (x.annual) {
       list.push(['I prepare your year', 'Your Personal Year, your 12 months and your transits, with my notes on your chart.']);
       list.push(['Your PDF arrives', 'Within ' + x.prep + ', by email and WhatsApp.']);
+    } else if (x.single) {
+      list.push(['I answer your question', 'Answered from your Vedic chart, with the reason why.']);
+      list.push(['Your PDF arrives', 'Within 48 hours, by email and WhatsApp.']);
     } else {
       list.push(['I prepare your answers', 'Each of your 5 questions answered from your chart.']);
       list.push(['Your PDF arrives', 'Within 48 hours, then you send me 2 follow-up questions.']);
@@ -320,6 +338,10 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     $('fReading').value = x.name;
     $('fSubject').value = 'New intake: ' + x.name;
     document.querySelectorAll('fieldset[data-for]').forEach(function (f) { f.hidden = f.dataset.for.split(' ').indexOf(r) < 0; });
+    if (x.single) {
+      $('title').textContent = 'Your Reading is Booked';
+      $('intro').textContent = 'To answer your question properly, I need your birth details and your question below.';
+    }
     if (x.annual) {
       $('title').textContent = 'Your 2027 Reading is Booked';
       $('calTick').checked = cal; $('calSet').hidden = !cal;
@@ -339,6 +361,7 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
     if (!$('tob').value && $('certainty').value !== "I don't know it") missing.push($('tob'));  // time optional only if they don't know it
     if (r === 'compat' && !$('p_dob').value) missing.push($('p_dob'));
     if (r === 'written' && !$('w1').value.trim()) missing.push($('w1'));
+    if (r === 'question' && !$('q_main').value.trim()) missing.push($('q_main'));
     if (r === 'numcall' && !$('n_birth').value.trim()) missing.push($('n_birth'));
     if (R[r] && R[r].annual && cal && !form.querySelector('input[name="calendar_send_by"]:checked')) { err.textContent = 'Please choose how you want your calendar link: email or text.'; err.hidden = false; $('calSet').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (missing.length) { err.textContent = 'Please fill in the highlighted details.'; err.hidden = false; missing.forEach(function (el) { el.style.borderColor = 'var(--err)'; }); missing[0].focus(); return; }
@@ -376,6 +399,9 @@ footer { text-align: center; font-size: 13px; color: var(--slate); padding: 28px
       if (cal && by) { $('calNote').hidden = false; $('calBy').textContent = by.value === 'Email' ? 'email' : 'text on WhatsApp'; }
       steps(1);
       $('afterAnnual').scrollIntoView({ behavior: 'smooth' });
+    } else if (x.single) {
+      $('afterQuestion').hidden = false; steps(1);
+      $('afterQuestion').scrollIntoView({ behavior: 'smooth' });
     } else {
       $('afterWritten').hidden = false; steps(1);
       $('afterWritten').scrollIntoView({ behavior: 'smooth' });
